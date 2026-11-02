@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.12)</title>
+  <title>Kilpailuajastin (4.13)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -278,7 +278,7 @@
         <div class="rows" id="seriesLapsRows"></div>
         <div class="hint">Uusi sarja saa oletuksena yllä olevan kierrosmäärän.</div>
       </div>
-      <div class="mt"><label for="lateLimit">Siirrä numero sarakkeen loppuun, kun myöhemmin lähteneitä on ohittanut (0 = pois)</label><input id="lateLimit" type="number" inputmode="numeric" min="0" max="999" /></div>
+      <div class="mt"><label for="lateLimit">Siirrä numero sarakkeen loppuun, kun myöhemmin lähteneitä on ohittanut tai vastaava määrä lähtövälejä on kulunut (0 = pois)</label><input id="lateLimit" type="number" inputmode="numeric" min="0" max="999" /></div>
       <div class="suggest" id="hiddenBox" style="display:none"><span id="hiddenText"></span><button class="btn" id="restoreHiddenBtn" type="button">Palauta piilotetut</button></div>
       <div class="mt"><label for="followBibs">Seurattavat kilpailunumerot (yksi tai useampi, pilkuilla)</label><input id="followBibs" type="text" inputmode="text" placeholder="3, 7, 12" /></div>
       <div class="mt"><label for="followNames">Seurattavien nimet (valinnainen, numero=nimi, …)</label><input id="followNames" type="text" placeholder="Täydentyy lähtölistasta, tai 3=Nimi, 7=Nimi" /></div>
@@ -317,7 +317,7 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.12)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.13)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
@@ -331,7 +331,7 @@
         <li>Kun seurattavia on useampi, jokaisella on yläreunassa oma kortti: sijoitus, kierros ja ero kärkeen. <b>Napauta korttia</b> valitaksesi, kenelle vertailuerot ja Sijoitus lasketaan. Kaikki seurattavat näkyvät vihreinä tuloslistassa, ja niiden numerot on korostettu ruudukossa.</li>
         <li><b>Vertailtavat</b>: numerot, joihin aktiivisen seurattavan eroa verrataan. Vihreä miinusaika tarkoittaa, että seurattava on edellä, ja punainen plusaika, että hän on perässä. Edellisen kierroksen erot näkyvät himmeämpinä.</li>
         <li>Kirjaa ohitus napauttamalla kilpailijan numeroa kierrossarakkeessa. Aika kirjataan kosketuksen alkuhetkellä, ja numero siirtyy seuraavaan sarakkeeseen. Kisan kello käynnistyy ensimmäisestä kirjauksesta.</li>
-        <li><b>Puuttuvat numerot</b>: jos kilpailijaa ei ole näkynyt, mutta hänen jälkeensä lähteneitä saman sarjan kilpailijoita on jo ohittanut asetuksissa valittu määrä (oletus 5), numero himmenee ja siirtyy sarakkeen loppuun. Jos kilpailija saapuu, hänet kirjataan normaalisti. Arvo 0 poistaa toiminnon käytöstä.</li>
+        <li><b>Puuttuvat numerot</b>: jos kilpailijaa ei ole näkynyt, mutta hänen jälkeensä lähteneitä saman sarjan kilpailijoita on jo ohittanut asetuksissa valittu määrä (oletus 5), numero himmenee ja siirtyy sarakkeen loppuun. Väliaikalähdössä numero siirtyy myös, kun valitun määrän lähtövälejä vastaava aika on kulunut siitä, kun kilpailijan olisi pitänyt ohittaa (vertailuna sarjan jo ohittaneiden tyypillinen kierrosaika). Näin myös sarjan viimeisten joukossa olevat poisjääneet siirtyvät loppuun. Jos kilpailija saapuu, hänet kirjataan normaalisti. Arvo 0 poistaa toiminnon käytöstä.</li>
         <li><b>Kierroksen piilotus</b>: paina kierrossarakkeen otsikkoa pitkään. Vahvistuksen jälkeen sarakkeen jäljellä olevat numerot piilotetaan, ja niiden katsotaan jääneen pois. Jos sarakkeeseen saapuu myöhemmin uusia kilpailijoita, ne näkyvät normaalisti. Piilotuksen voi perua Peruuta-painikkeella tai palauttaa asetuksista (<b>Palauta piilotetut</b>).</li>
         <li>Peru viimeisin kirjaus painamalla <b>Peruuta</b>. Yksittäisen kilpailijan edellisen ohituksen voi perua <b>pitkällä painalluksella</b>, jolloin numero palaa edelliseen sarakkeeseen.</li>
         <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta pyyhkäisemällä listaa vasemmalle tai oikealle. Listan napautus vierittää seurattavan näkyviin.</li>
@@ -515,7 +515,7 @@
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.12', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.13', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps, lateLimit:state.lateLimit, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -690,18 +690,40 @@
   const scrollFollowIntoView = () => { const t=els.resultsList.querySelector(`.res-item[data-bib="${state.followBib}"]`)||els.resultsList.querySelector('.res-item.follow'); if (t) t.scrollIntoView({behavior:'smooth',block:'center'}); };
   els.resultsList.addEventListener('click', scrollFollowIntoView);
 
-  // Myöhässä olevat: saman sarjan myöhemmin lähteneitä (suurempi numero) on jo ohittanut tämän sarakkeen vähintään lateLimit kpl
+  // Myöhässä olevat (sarakkeen loppuun, katkoviiva). Numero siirtyy, kun jompikumpi ehto täyttyy:
+  //  1) saman sarjan myöhemmin lähteneitä (suurempi numero) on jo ohittanut tämän sarakkeen vähintään lateLimit kpl, tai
+  //  2) aikaa on kulunut niin paljon, että lateLimit lähtövälin päästä lähtenyt kilpailija olisi jo ohittanut:
+  //     nyt > (sarjan ohittaneiden mediaani-kierrosaika) + oma lähtöaika + lateLimit × lähtöväli.
+  //     Ehto 2 toimii myös, kun poisjäänyt on sarjan viimeisten joukossa. Se on käytössä vain väliaikalähdössä (lähtöväli > 0).
   const lateSetFor = (colIdx) => {
     const out=new Set(); const lim=Math.floor(numOr(state.lateLimit,0)); if (lim<1) return out;
-    const cnt=new Map();
+    const cnt=new Map(), refs=new Map();
     for (let b=state.bibEnd; b>=state.bibStart; b--) {
-      const n=(state.data.get(b)?.passes.length)||0; const ser=seriesOf(b);
       if (!inField(b)) continue;
+      const d=state.data.get(b); const n=(d?.passes.length)||0; const ser=seriesOf(b);
       if (n===colIdx && !isHidden(b) && (cnt.get(ser)||0)>=lim) out.add(b);
-      if (n>colIdx) cnt.set(ser,(cnt.get(ser)||0)+1);
+      if (n>colIdx) { cnt.set(ser,(cnt.get(ser)||0)+1); if (!refs.has(ser)) refs.set(ser,[]); refs.get(ser).push(d.adj[colIdx]); }
+    }
+    const ivMs=numOr(state.interval,0)*1000;
+    if (ivMs>0 && state.raceStartMs!=null) {
+      const now=state.raceStopMs ?? Date.now();
+      const med=new Map(); refs.forEach((arr,ser) => { const a=arr.filter(Number.isFinite).sort((x,y)=>x-y); if (a.length) med.set(ser, a.length%2 ? a[(a.length-1)/2] : (a[a.length/2-1]+a[a.length/2])/2); });
+      (state.cols[colIdx]||[]).forEach(b => {
+        if (out.has(b) || isHidden(b)) return;
+        const ref=med.get(seriesOf(b)); if (ref===undefined) return;
+        if (now > ref + bibOffsetMs(b) + lim*ivMs) out.add(b);
+      });
     }
     return out;
   };
+  // Aikaehto muuttuu ilman napautuksia: tarkistetaan myöhästyneet sekunnin välein ja piirretään sarakkeet vain muutoksen sattuessa.
+  let lateSig='';
+  const lateSignature = () => { const parts=[]; for (let i=0;i<colCount();i++) parts.push([...lateSetFor(i)].join('.')); return parts.join('|'); };
+  setInterval(() => {
+    if (state.raceStartMs==null || state.raceStopped || document.visibilityState!=='visible') return;
+    if (document.querySelector('.bibbtn.pressed, .col h3.pressed')) return;   // ei piirretä kesken painalluksen
+    const sig=lateSignature(); if (sig!==lateSig) renderColumns();
+  }, 1000);
   const renderColumns = () => {
     const scrolls={}; els.columns.querySelectorAll('.col').forEach(c => { const l=c.querySelector('.list'); if(l) scrolls[c.dataset.col]=l.scrollTop; });
     els.columns.innerHTML='';
@@ -719,6 +741,7 @@
       col.appendChild(h); col.appendChild(list); frag.appendChild(col);
     }
     els.columns.appendChild(frag);
+    lateSig=lateSignature();
     els.columns.querySelectorAll('.col').forEach(c => { const l=c.querySelector('.list'); if (scrolls[c.dataset.col]) l.scrollTop=scrolls[c.dataset.col]; });
   };
   const setUndoEnabled = () => { els.undoBtn.disabled = ((state.history||[]).length===0) || state.raceStopped; };
