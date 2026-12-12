@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.15)</title>
+  <title>Kilpailuajastin (4.16)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -327,7 +327,7 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.15)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.16)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
@@ -344,7 +344,7 @@
         <li><b>Puuttuvat numerot</b>: jos kilpailijaa ei ole näkynyt, mutta hänen jälkeensä lähteneitä saman sarjan kilpailijoita on jo ohittanut asetuksissa valittu määrä (oletus 5), numero himmenee ja siirtyy sarakkeen loppuun. Väliaikalähdössä numero siirtyy myös, kun valitun määrän lähtövälejä vastaava aika on kulunut siitä, kun kilpailijan olisi pitänyt ohittaa (vertailuna sarjan jo ohittaneiden tyypillinen kierrosaika). Näin myös sarjan viimeisten joukossa olevat poisjääneet siirtyvät loppuun. Jos kilpailija saapuu, hänet kirjataan normaalisti. Arvo 0 poistaa toiminnon käytöstä.</li>
         <li><b>Kierroksen piilotus</b>: paina kierrossarakkeen otsikkoa pitkään. Vahvistuksen jälkeen sarakkeen jäljellä olevat numerot piilotetaan, ja niiden katsotaan jääneen pois. Jos sarakkeeseen saapuu myöhemmin uusia kilpailijoita, ne näkyvät normaalisti. Piilotuksen voi perua Peruuta-painikkeella tai palauttaa asetuksista (<b>Palauta piilotetut</b>).</li>
         <li>Peru viimeisin kirjaus painamalla <b>Peruuta</b>. Yksittäisen kilpailijan edellisen ohituksen voi perua <b>pitkällä painalluksella</b>, jolloin numero palaa edelliseen sarakkeeseen.</li>
-        <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta otsikon <b>‹ ›</b>-painikkeilla tai pyyhkäisemällä listaa vasemmalle tai oikealle. Asetuksen <b>Tulosseurannan kierroksen vaihto</b> oletus on <b>Manuaalinen</b>: näkymä pysyy valitulla kierroksella (alussa kierros 1). <b>Automaattinen</b>: näkymä seuraa seurattavan kierrosta, ja kun kaikki kilpailijat ovat ohittaneet kierroksen, näytetään seuraava kierros, vaikka seurattava ei olisi vielä tullut. Piilotetut (poisjääneet) eivät estä vaihtoa. Jos kierrosta vaihtaa käsin automaattitilassa, automaattinen seuranta jatkuu seuraavasta kirjauksesta. Listan napautus vierittää seurattavan näkyviin.</li>
+        <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta otsikon <b>‹ ›</b>-painikkeilla tai pyyhkäisemällä listaa vasemmalle tai oikealle. Asetuksen <b>Tulosseurannan kierroksen vaihto</b> oletus on <b>Manuaalinen</b>: näkymä pysyy valitulla kierroksella (alussa kierros 1). <b>Automaattinen</b>: näkymä seuraa seurattavan kierrosta, ja kun kaikki kilpailijat ovat ohittaneet kierroksen ja ensimmäinen kilpailija on ohittanut seuraavan kierroksen, näytetään seuraava kierros, vaikka seurattava ei olisi vielä tullut. Siihen asti näkymä pysyy edellisellä kierroksella. Piilotetut (poisjääneet) eivät estä vaihtoa. Jos kierrosta vaihtaa käsin automaattitilassa, automaattinen seuranta jatkuu seuraavasta kirjauksesta. Listan napautus vierittää seurattavan näkyviin.</li>
         <li>Kun kaikki ovat maalissa, numeroruudukko piiloutuu ja tulosseuranta laajenee.</li>
         <li><b>Lopeta kilpailu</b> pysäyttää ajan ja estää uudet kirjaukset. Valitse <b>Lopeta ja tallenna</b>, jos haluat tulokset tiedostona. Tulokset tallentuvat taulukkona (HTML), joka aukeaa selaimessa ja puhelimen Tiedostot-sovelluksessa. Taulukon voi myös tulostaa tai kopioida Exceliin. <b>Palauta kaikki oletukset</b> tyhjentää kisan ja asetukset.</li>
         <li><b>Päivitys</b> jatkaa samaa kisaa. Jos välilehti on suljettu, ohjelma kysyy avattaessa, jatketaanko edellistä kisaa vai aloitetaanko alusta (alle 12 h vanhat kisat).</li>
@@ -525,7 +525,7 @@ state.viewSeries=name; if (isAutoLap()) state.viewLapOverride=null; syncFollowTo
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.15', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.16', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps,lateLimit:state.lateLimit, resultsLapMode:state.resultsLapMode, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -574,8 +574,9 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
   const clampLap = (lap) => Math.max(1, Math.min(viewLaps(), lap));
   // Tulosseurannan kierros.
   //  Manuaalinen (oletus): näkymä pysyy käyttäjän valitsemalla kierroksella (‹ › tai pyyhkäisy). Alussa kierros 1.
-  //  Automaattinen: seuraa seurattavan kierrosta, mutta kun kaikki (näkyvän sarjan) kilpailijat ovat ohittaneet
-  //  kierroksen N, näytetään vähintään kierros N+1. Piilotetut (poisjääneet) eivät pidätä vaihtoa.
+  //  Automaattinen: seuraa seurattavan kierrosta. Kun kaikki (näkyvän sarjan) kilpailijat ovat ohittaneet
+  //  kierroksen N JA joku on jo ohittanut kierroksen N+1, näytetään vähintään kierros N+1.
+  //  Ennen ensimmäistä N+1-ohitusta näkymä pysyy kierroksella N. Piilotetut (poisjääneet) eivät pidätä vaihtoa.
   const isAutoLap = () => state.resultsLapMode==='auto';
   const minPassesInView = () => {
     let m=Infinity;
@@ -585,7 +586,9 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
   const autoLap = () => {
     if (maxPassesAcross()<1) return 0;
     const base = hasFollow() ? followPasses() : maxPassesAcross();
-    return clampLap(Math.max(base, minPassesInView()+1));
+    const allPassed=minPassesInView();
+    const floor = maxPassesAcross()>allPassed ? allPassed+1 : allPassed;   // seuraava kierros vasta, kun joku on ohittanut sen
+    return clampLap(Math.max(base, floor));
   };
   const getViewLap = () => {
     if (state.viewLapOverride!=null) return clampLap(state.viewLapOverride);
@@ -909,7 +912,7 @@ state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) 
   els.inputs.laps.addEventListener('input', () => { $('seriesLapsRows').querySelectorAll('input').forEach(x => { if (x.dataset.touched!=='1') x.value=els.inputs.laps.value; }); });
   let pendingLapMode='manual';
   const LAP_MODE_HINT = { manual:'Kierros vaihdetaan itse tulosseurannan ‹ › -painikkeilla tai pyyhkäisemällä. Valittu kierros säilyy kirjausten aikana.',
-    auto:'Näkymä seuraa seurattavan kierrosta. Kun kaikki kilpailijat ovat ohittaneet kierroksen, näytetään seuraava kierros, vaikka seurattava ei olisi vielä tullut.' };
+    auto:'Näkymä seuraa seurattavan kierrosta. Kun kaikki kilpailijat ovat ohittaneet kierroksen ja ensimmäinen on ohittanut seuraavan, näytetään seuraava kierros, vaikka seurattava ei olisi vielä tullut.' };
   const renderLapModeSeg = () => { document.querySelectorAll('#lapModeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lapMode===pendingLapMode))); $('lapModeHint').textContent=LAP_MODE_HINT[pendingLapMode]; };
   document.querySelectorAll('#lapModeSeg button').forEach(b => b.addEventListener('click', () => { pendingLapMode=b.dataset.lapMode; renderLapModeSeg(); }));
   const renderHiddenBox = () => {
