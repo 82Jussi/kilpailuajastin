@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.14)</title>
+  <title>Kilpailuajastin (4.15)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -115,7 +115,10 @@
     .results h4{margin:0;padding:6px 12px;font-size:14px;color:var(--sub);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
     .results .list{max-height:24dvh;overflow:auto;-webkit-overflow-scrolling:touch}
     .res-item{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px dashed var(--line)}
-    .res-item:last-child{border-bottom:none}
+      .res-item:last-child{border-bottom:none}
+      .results h4 .lapnav{margin-left:auto;display:none;gap:6px}
+      .results h4 .lapnav button{min-width:40px;min-height:34px;padding:2px 10px;border-radius:10px;border:2px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-text);font-size:18px;font-weight:800;line-height:1}
+      .results h4 .lapnav button[disabled]{opacity:.35}
     .res-item .rank{text-align:right;font-weight:700}
     .res-item .bib{font-weight:800;font-size:16px;overflow-wrap:anywhere}
     .res-item .name{color:var(--sub);font-size:13px}
@@ -239,7 +242,7 @@
       </div>
       <div class="prev-row" id="prevRow"><span class="label" id="prevLabel"></span><div class="chips" id="prevChips"></div></div>
       <div class="results" id="results">
-        <h4>Tulosseuranta (ero kärkeen) <span class="lap-badge" id="resultsLapBadge" style="display:none"></span></h4>
+        <h4>Tulosseuranta (ero kärkeen) <span class="lap-badge" id="resultsLapBadge" style="display:none"></span><span class="lapnav" id="lapNav"><button type="button" id="lapPrevBtn" aria-label="Edellinen kierros">‹</button><button type="button" id="lapNextBtn" aria-label="Seuraava kierros">›</button></span></h4>
         <div class="list" id="resultsList"></div>
       </div>
     </div>
@@ -277,6 +280,13 @@
         <label>Kierrosten määrä sarjoittain</label>
         <div class="rows" id="seriesLapsRows"></div>
         <div class="hint">Uusi sarja saa oletuksena yllä olevan kierrosmäärän.</div>
+      </div>
+      <div class="mt"><label>Tulosseurannan kierroksen vaihto</label>
+        <div class="seg" id="lapModeSeg" role="group" aria-label="Tulosseurannan kierroksen vaihto">
+          <button type="button" data-lap-mode="manual" aria-pressed="true">Manuaalinen</button>
+          <button type="button" data-lap-mode="auto" aria-pressed="false">Automaattinen</button>
+        </div>
+        <div class="hint" id="lapModeHint"></div>
       </div>
       <div class="mt"><label for="lateLimit">Siirrä numero sarakkeen loppuun, kun myöhemmin lähteneitä on ohittanut tai vastaava määrä lähtövälejä on kulunut (0 = pois)</label><input id="lateLimit" type="number" inputmode="numeric" min="0" max="999" /></div>
       <div class="suggest" id="hiddenBox" style="display:none"><span id="hiddenText"></span><button class="btn" id="restoreHiddenBtn" type="button">Palauta piilotetut</button></div>
@@ -317,7 +327,7 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.14)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.15)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
@@ -334,7 +344,7 @@
         <li><b>Puuttuvat numerot</b>: jos kilpailijaa ei ole näkynyt, mutta hänen jälkeensä lähteneitä saman sarjan kilpailijoita on jo ohittanut asetuksissa valittu määrä (oletus 5), numero himmenee ja siirtyy sarakkeen loppuun. Väliaikalähdössä numero siirtyy myös, kun valitun määrän lähtövälejä vastaava aika on kulunut siitä, kun kilpailijan olisi pitänyt ohittaa (vertailuna sarjan jo ohittaneiden tyypillinen kierrosaika). Näin myös sarjan viimeisten joukossa olevat poisjääneet siirtyvät loppuun. Jos kilpailija saapuu, hänet kirjataan normaalisti. Arvo 0 poistaa toiminnon käytöstä.</li>
         <li><b>Kierroksen piilotus</b>: paina kierrossarakkeen otsikkoa pitkään. Vahvistuksen jälkeen sarakkeen jäljellä olevat numerot piilotetaan, ja niiden katsotaan jääneen pois. Jos sarakkeeseen saapuu myöhemmin uusia kilpailijoita, ne näkyvät normaalisti. Piilotuksen voi perua Peruuta-painikkeella tai palauttaa asetuksista (<b>Palauta piilotetut</b>).</li>
         <li>Peru viimeisin kirjaus painamalla <b>Peruuta</b>. Yksittäisen kilpailijan edellisen ohituksen voi perua <b>pitkällä painalluksella</b>, jolloin numero palaa edelliseen sarakkeeseen.</li>
-        <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta pyyhkäisemällä listaa vasemmalle tai oikealle. Listan napautus vierittää seurattavan näkyviin.</li>
+        <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta otsikon <b>‹ ›</b>-painikkeilla tai pyyhkäisemällä listaa vasemmalle tai oikealle. Asetuksen <b>Tulosseurannan kierroksen vaihto</b> oletus on <b>Manuaalinen</b>: näkymä pysyy valitulla kierroksella (alussa kierros 1). <b>Automaattinen</b>: näkymä seuraa seurattavan kierrosta, ja kun kaikki kilpailijat ovat ohittaneet kierroksen, näytetään seuraava kierros, vaikka seurattava ei olisi vielä tullut. Piilotetut (poisjääneet) eivät estä vaihtoa. Jos kierrosta vaihtaa käsin automaattitilassa, automaattinen seuranta jatkuu seuraavasta kirjauksesta. Listan napautus vierittää seurattavan näkyviin.</li>
         <li>Kun kaikki ovat maalissa, numeroruudukko piiloutuu ja tulosseuranta laajenee.</li>
         <li><b>Lopeta kilpailu</b> pysäyttää ajan ja estää uudet kirjaukset. Valitse <b>Lopeta ja tallenna</b>, jos haluat tulokset tiedostona. Tulokset tallentuvat taulukkona (HTML), joka aukeaa selaimessa ja puhelimen Tiedostot-sovelluksessa. Taulukon voi myös tulostaa tai kopioida Exceliin. <b>Palauta kaikki oletukset</b> tyhjentää kisan ja asetukset.</li>
         <li><b>Päivitys</b> jatkaa samaa kisaa. Jos välilehti on suljettu, ohjelma kysyy avattaessa, jatketaanko edellistä kisaa vai aloitetaanko alusta (alle 12 h vanhat kisat).</li>
@@ -361,7 +371,7 @@
   <script>
   'use strict';
   // ===================== Vakiot & avaimet =====================
-  const makeDefaults = () => ({ bibStart:1, bibEnd:10, interval:30, laps:1, followBib:null, followBibs:[], followNames:{}, compareBibs:[], compareNames:{}, allNames:{}, seriesMap:{}, seriesOrder:[], seriesLaps:{}, lateLimit:5, hiddenBibs:[] });
+  const makeDefaults = () => ({ bibStart:1, bibEnd:10, interval:30, laps:1, followBib:null, followBibs:[], followNames:{}, compareBibs:[], compareNames:{}, allNames:{}, seriesMap:{}, seriesOrder:[], seriesLaps:{},lateLimit:5, hiddenBibs:[], resultsLapMode:'manual' });
   const MAX_LAPS = 20, MAX_BIBS = 2000, LONG_PRESS_MS = 600, MOVE_PX = 10, RESUME_MAX_AGE_MS = 12*3600*1000;
   const STORAGE_SETTINGS_KEY = 'skiTimerSettingsV4.1';
   const STORAGE_RUN_KEY      = 'skiTimerRun_V4.1';
@@ -452,7 +462,7 @@
   const setViewSeries = (name) => {
     if (!multiSeries() || name===state.viewSeries || !state.seriesOrder.includes(name)) return false;
     if (Number.isFinite(state.followBib)) state.seriesFollow[state.viewSeries]=state.followBib;
-    state.viewSeries=name; state.viewLapOverride=null; syncFollowToView(); return true;
+state.viewSeries=name; if (isAutoLap()) state.viewLapOverride=null; syncFollowToView(); return true;
   };
   const renderSeriesBtn = () => {
     const m=multiSeries(); els.seriesBtn.style.display = m ? 'inline-block' : 'none';
@@ -515,8 +525,8 @@
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.14', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
-    compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps, lateLimit:state.lateLimit, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
+  const toPlain = () => ({ version:'4.15', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+    compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps,lateLimit:state.lateLimit, resultsLapMode:state.resultsLapMode, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
   const fromPlain = (obj) => { try{
@@ -527,7 +537,7 @@
     state.followBib = (obj.followBib===null || obj.followBib===undefined || obj.followBib==='') ? null : numOr(obj.followBib,null);
     state.followBibs=Array.isArray(obj.followBibs)?obj.followBibs:[]; state.followNames=(obj.followNames&&typeof obj.followNames==='object')?obj.followNames:{};
     state.seriesMap=(obj.seriesMap&&typeof obj.seriesMap==='object')?obj.seriesMap:{}; state.seriesOrder=Array.isArray(obj.seriesOrder)?obj.seriesOrder:[]; state.seriesLaps=(obj.seriesLaps&&typeof obj.seriesLaps==='object')?obj.seriesLaps:{};
-    state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.hiddenBibs=Array.isArray(obj.hiddenBibs)?obj.hiddenBibs.map(Number).filter(Number.isFinite):[];
+state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.resultsLapMode = obj.resultsLapMode==='auto' ? 'auto' : 'manual'; state.hiddenBibs=Array.isArray(obj.hiddenBibs)?obj.hiddenBibs.map(Number).filter(Number.isFinite):[];
     state.viewSeries=typeof obj.viewSeries==='string'?obj.viewSeries:''; state.seriesFollow=(obj.seriesFollow&&typeof obj.seriesFollow==='object')?obj.seriesFollow:{};
     rebuildSeries();
     normalizeFollow(obj.followName||'');
@@ -543,7 +553,7 @@
     return true;
   }catch(e){ return false; } };
   const lsGet = (k) => { try{ return localStorage.getItem(k); }catch{ return null; } };
-  const saveSettings = () => { try{ localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({ bibStart:state.bibStart,bibEnd:state.bibEnd,interval:state.interval,laps:state.laps,seriesLaps:state.seriesLaps,lateLimit:state.lateLimit,followBib:state.followBib,followBibs:state.followBibs,followNames:state.followNames,compareBibs:state.compareBibs,compareNames:state.compareNames })); }catch{} };
+  const saveSettings = () => { try{ localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({ bibStart:state.bibStart,bibEnd:state.bibEnd,interval:state.interval,laps:state.laps,seriesLaps:state.seriesLaps,lateLimit:state.lateLimit,resultsLapMode:state.resultsLapMode,followBib:state.followBib,followBibs:state.followBibs,followNames:state.followNames,compareBibs:state.compareBibs,compareNames:state.compareNames })); }catch{} };
   const saveRun = () => { try{ localStorage.setItem(STORAGE_RUN_KEY, JSON.stringify(toPlain())); }catch{} };
   const peekSavedRun = () => { try{ const raw = lsGet(STORAGE_RUN_KEY) || lsGet(LEGACY_RUN_KEY); return raw ? JSON.parse(raw) : null; }catch{ return null; } };
   const loadSettings = () => { try{ const raw = lsGet(STORAGE_SETTINGS_KEY) || lsGet(LEGACY_SETTINGS_KEY); if(raw){ const o=JSON.parse(raw); Object.assign(state, makeDefaults(), o); normalizeFollow(o.followName||''); } }catch{} };
@@ -562,7 +572,26 @@
   const currentLap = () => { const fp=followPasses(); if(fp>=1) return Math.min(fp,viewLaps()); return Math.min(maxPassesAcross(),viewLaps()); };
   const prevLap = () => { const c=currentLap(); return c>1 ? c-1 : 0; };
   const clampLap = (lap) => Math.max(1, Math.min(viewLaps(), lap));
-  const getViewLap = () => state.viewLapOverride!=null ? clampLap(state.viewLapOverride) : currentLap();
+  // Tulosseurannan kierros.
+  //  Manuaalinen (oletus): näkymä pysyy käyttäjän valitsemalla kierroksella (‹ › tai pyyhkäisy). Alussa kierros 1.
+  //  Automaattinen: seuraa seurattavan kierrosta, mutta kun kaikki (näkyvän sarjan) kilpailijat ovat ohittaneet
+  //  kierroksen N, näytetään vähintään kierros N+1. Piilotetut (poisjääneet) eivät pidätä vaihtoa.
+  const isAutoLap = () => state.resultsLapMode==='auto';
+  const minPassesInView = () => {
+    let m=Infinity;
+    for (let b=state.bibStart;b<=state.bibEnd;b++) { if (!inField(b) || !inView(b) || isHidden(b)) continue; const n=(state.data.get(b)?.passes.length)||0; if (n<m) m=n; }
+    return m===Infinity ? 0 : m;
+  };
+  const autoLap = () => {
+    if (maxPassesAcross()<1) return 0;
+    const base = hasFollow() ? followPasses() : maxPassesAcross();
+    return clampLap(Math.max(base, minPassesInView()+1));
+  };
+  const getViewLap = () => {
+    if (state.viewLapOverride!=null) return clampLap(state.viewLapOverride);
+    if (isAutoLap()) return autoLap();
+    return maxPassesAcross()>=1 ? 1 : 0;
+  };
   const lapDelta = (a,b,lap) => { const A=state.data.get(a), B=state.data.get(b); if(!A||!B) return null; if(A.adj.length<lap || B.adj.length<lap) return null; return A.adj[lap-1]-B.adj[lap-1]; };
   // Kun lähtölista on annettu, listalta puuttuvat numerot (esim. sarjojen välissä) eivät ole mukana kisassa
   const hasStartList = () => Object.keys(state.allNames||{}).length>0;
@@ -664,13 +693,15 @@
   els.followCards.addEventListener('click', (e) => {
     const c=e.target.closest('.fcard'); if(!c) return; const bib=Number(c.dataset.bib);
     if (bib===state.followBib) return;
-    state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; state.viewLapOverride=null; saveSettings(); renderTop(); renderResults(); renderColumns(); saveRun();
+state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) state.viewLapOverride=null; saveSettings(); renderTop(); renderResults(); renderColumns(); saveRun();
   });
   const renderResults = () => {
     const keepScroll = els.resultsList.scrollTop;
     const {arr,lap}=computePosition(getViewLap());
     els.resultsList.innerHTML='';
-    els.resultsLapBadge.style.display = lap>=1 ? 'inline-block' : 'none'; if (lap>=1) els.resultsLapBadge.textContent=`Kierros ${lap}`;
+    els.resultsLapBadge.style.display = lap>=1 ? 'inline-block' : 'none'; if (lap>=1) els.resultsLapBadge.textContent=`Kierros ${lap}${isAutoLap()&&state.viewLapOverride==null?' (auto)':''}`;
+    const nav=$('lapNav'); const multiLap=viewLaps()>1 && lap>=1; nav.style.display = multiLap ? 'inline-flex' : 'none';
+    if (multiLap) { $('lapPrevBtn').disabled = lap<=1; $('lapNextBtn').disabled = lap>=viewLaps(); }
     if (!arr.length) return;
     const leaders = arr.filter(x=>x.laps>=lap); const leaderAdj = Math.min(...(leaders.length?leaders:arr).map(x=>x.adj));
     const frag=document.createDocumentFragment();
@@ -759,7 +790,7 @@
     recordPass(bib, when);
     const toCol = (colIdx < lapsOf(bib)-1) ? colIdx+1 : null;
     state.history = state.history||[]; state.history.push({type:'tap', bib, fromCol:colIdx, toCol, startedRace});
-    state.viewLapOverride = null;
+    if (isAutoLap()) state.viewLapOverride = null;   // manuaalisessa tilassa valittu kierros säilyy
     setViewSeries(seriesOf(bib));
     moveBib(colIdx, toCol, bib);
     checkAllFinished(); commit();
@@ -844,7 +875,7 @@
 
   // ===================== Asetuspaneeli =====================
   const fillInputs = () => {
-    const i=els.inputs; i.bibStart.value=state.bibStart; i.bibEnd.value=state.bibEnd; i.interval.value=state.interval; i.laps.value=state.laps; i.lateLimit.value=numOr(state.lateLimit,5); renderHiddenBox();
+    const i=els.inputs; i.bibStart.value=state.bibStart; i.bibEnd.value=state.bibEnd; i.interval.value=state.interval; i.laps.value=state.laps;i.lateLimit.value=numOr(state.lateLimit,5); pendingLapMode = state.resultsLapMode==='auto' ? 'auto' : 'manual'; renderLapModeSeg(); renderHiddenBox();
     i.followBibs.value=(state.followBibs||[]).join(', ');
     i.followNames.value=Object.keys(state.followNames||{}).filter(k=>(state.followBibs||[]).includes(Number(k))).map(k=>`${k}=${state.followNames[k]}`).join(', '); i.compareBibs.value=(state.compareBibs||[]).join(', ');
     i.compareNames.value=Object.keys(state.compareNames||{}).map(k=>`${k}=${state.compareNames[k]}`).join(', ');
@@ -876,6 +907,11 @@
   };
   // Yleisen kierrosmäärän muutos päivittää sarjat, joita ei ole muutettu erikseen
   els.inputs.laps.addEventListener('input', () => { $('seriesLapsRows').querySelectorAll('input').forEach(x => { if (x.dataset.touched!=='1') x.value=els.inputs.laps.value; }); });
+  let pendingLapMode='manual';
+  const LAP_MODE_HINT = { manual:'Kierros vaihdetaan itse tulosseurannan ‹ › -painikkeilla tai pyyhkäisemällä. Valittu kierros säilyy kirjausten aikana.',
+    auto:'Näkymä seuraa seurattavan kierrosta. Kun kaikki kilpailijat ovat ohittaneet kierroksen, näytetään seuraava kierros, vaikka seurattava ei olisi vielä tullut.' };
+  const renderLapModeSeg = () => { document.querySelectorAll('#lapModeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lapMode===pendingLapMode))); $('lapModeHint').textContent=LAP_MODE_HINT[pendingLapMode]; };
+  document.querySelectorAll('#lapModeSeg button').forEach(b => b.addEventListener('click', () => { pendingLapMode=b.dataset.lapMode; renderLapModeSeg(); }));
   const renderHiddenBox = () => {
     const n=(state.hiddenBibs||[]).length; els.hiddenBox.style.display = n ? 'flex' : 'none';
     if (n) $('hiddenText').textContent=`Piilotettuja numeroita: ${n}`;
@@ -1163,7 +1199,12 @@
       const ok = await askConfirm({ title:'Tyhjennetäänkö kirjaukset?', text:'Numerovälin, lähtövälin tai kierrosmäärän muutos aloittaa uuden kisan ja poistaa nykyiset kirjaukset ja tulokset.', ok:'Kyllä, tyhjennä', cancel:'Peruuta' });
       if (!ok) return;
     }
-    state.bibStart=newBS; state.bibEnd=newBE; state.interval=newIV; state.laps=lpRaw; state.seriesLaps=newSL; state.lateLimit=llRaw;
+    state.bibStart=newBS; state.bibEnd=newBE; state.interval=newIV; state.laps=lpRaw;    state.seriesLaps=newSL; state.lateLimit=llRaw;
+    if (pendingLapMode!==state.resultsLapMode) {
+      // Manuaaliseen siirryttäessä näkymä jää nykyiselle kierrokselle, automaattiseen siirryttäessä valinta vapautetaan.
+      const shown=getViewLap(); state.resultsLapMode=pendingLapMode;
+      state.viewLapOverride = (pendingLapMode==='manual' && shown>=1) ? shown : null;
+    }
     state.followBibs=fbList; state.followNames=fnMap;
     state.followBib = fbList.includes(state.followBib) ? state.followBib : (fbList.length ? fbList[0] : null);
     state.compareBibs=parseNumList(i.compareBibs.value); state.compareNames=parseNameMap(i.compareNames.value);
@@ -1276,10 +1317,19 @@ tr.f td{background:#2ed57333;font-weight:700}tr.c td{background:#ffdd5733}
       if (!tracking || viewLaps()<=1) return; tracking=false;
       const t=e.changedTouches && e.changedTouches[0]; if(!t) return;
       const dx=t.clientX-sx, dy=t.clientY-sy; if (Math.abs(dx)<45 || Math.abs(dy)>30) return;
-      const cur=getViewLap(); state.viewLapOverride = dx>0 ? clampLap(cur-1) : clampLap(cur+1);
-      renderResults(); showToast(`Tulosseuranta: kierros ${state.viewLapOverride}`); saveRun();
+      stepViewLap(dx>0 ? -1 : 1);
     }, {passive:true});
   })();
+  function stepViewLap(d){
+    if (viewLaps()<=1) return;
+    const cur=getViewLap()||1; const next=clampLap(cur+d); if (next===cur) return;
+    state.viewLapOverride=next;
+    // automaattitilassa paluu automaattiseen kierrokseen jatkaa automaattista seurantaa
+    if (isAutoLap() && next===autoLap()) state.viewLapOverride=null;
+    renderResults(); showToast(`Tulosseuranta: kierros ${next}`); saveRun();
+  }
+  $('lapPrevBtn').addEventListener('click', (e) => { e.stopPropagation(); stepViewLap(-1); });
+  $('lapNextBtn').addEventListener('click', (e) => { e.stopPropagation(); stepViewLap(1); });
 
   // ===================== Näyttö päällä =====================
   let wakeLock=null;
