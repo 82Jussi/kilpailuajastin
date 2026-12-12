@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.13)</title>
+  <title>Kilpailuajastin (4.14)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -317,11 +317,11 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.13)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.14)</h3>
       <ul>
-        <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
+        <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
-        <li><b>Lähtölista ja nimet</b>: Liitä lähtölista nettisivulta tai Excelistä tai kirjoita rivit muodossa <code>117 Nimi</code> tai <code>117=Nimi</code>. Ohjelma poimii numerot ja nimet ja ohittaa lähtöaikasarakkeen.</li>
+        <li><b>Lähtölista ja nimet</b>: Liitä lähtölista nettisivulta tai Excelistä tai kirjoita rivit muodossa <code>117 Nimi</code> tai <code>117=Nimi</code>. Ohjelma poimii numerot ja nimet ja ohittaa lähtöaikasarakkeen. Myös tulostetusta (PDF) lähtöluettelosta kopioidut rivit kelpaavat (<code>12.25.30 N16 40468424 172 Nimi Seura</code>): sarja otetaan rivin sarjakoodista, ja lisenssinumero, seura ja sivuotsikot ohitetaan.</li>
         <li><b>Useita sarjoja</b>: liitä kaikkien sarjojen lähtölistat samaan kenttään. Sarjan nimi omalla rivillään (esim. <code>M21</code> tai <code>Sarja: M21</code>) aloittaa uuden sarjan, ja taulukon <b>Sarja</b>-sarake tunnistetaan myös. Numeroväli voi kattaa useita sarjoja, ja siitä tulee ilmoitus asetuksissa. Kaikkien sarjojen numerot näkyvät ruudukossa.</li>
         <li><b>Kierrokset sarjoittain</b>: kun lähtölistalla on useita sarjoja, asetuksiin tulee jokaiselle sarjalle oma kierrosmäärä. Kilpailija on maalissa, kun hänen sarjansa kierrokset ovat täynnä.</li>
         <li>Sijoitukset, erot kärkeen, seurattavat ja vertailuerot lasketaan aina sarjan sisällä. Näytöllä on viimeksi napautetun numeron sarja. Vaihda sarjaa myös yläreunan <b>sarjapainikkeella</b> (Peruuta-painikkeen vieressä): jokainen napautus siirtää seuraavaan sarjaan.</li>
@@ -515,7 +515,7 @@
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.13', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.14', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps, lateLimit:state.lateLimit, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -973,9 +973,61 @@
     const used=order.filter(n=>Object.values(series).includes(n));
     return {map, series: used.length>1 ? series : {}, order: used.length>1 ? used : []};
   };
+  // Tulostettu (PDF) lähtöluettelo rivi kerrallaan:
+  //   12.25.30  N16  40468424  172  Veera Salokangas  Vörå IF
+  // Lähtöaika, sarjakoodi, (lisenssi), numero, nimi ja seura. Sarja otetaan rivin sarjakoodista.
+  // Toimii myös, kun kopioitu teksti on yhdellä rivillä tai välilyönnit ovat yksinkertaisia.
+  const RE_PDF_ROW = /^(\d{1,2}[.:]\d{2}(?:[.:]\d{2})?)\s+([A-Za-zÅÄÖåäö]{1,4}\d{0,3}[A-Za-zÅÄÖåäö]{0,3})\s+(?:(\d{5,10})\s+)?(\d{1,5})\s+(\S.*)$/;
+  const RE_PDF_SPLIT = /\s+(?=\d{1,2}[.:]\d{2}(?:[.:]\d{2})?\s+[A-Za-zÅÄÖåäö]{1,4}\d{0,3}[A-Za-zÅÄÖåäö]{0,3}\s+(?:\d{5,10}\s+)?\d{1,5}\s+\p{L})/gu;
+  const pdfRowsOf = (text) => {
+    const rows=[];
+    String(text||'').replace(RE_PDF_SPLIT,'\n').split('\n').forEach(raw => {
+      const m=raw.trim().match(RE_PDF_ROW); if (!m) return;
+      // rivin perään liimautuneet sivu- ja sarjaotsikot pois
+      let rest=m[5].replace(/\s+(\*{3}|={3,}|-{3,}).*$/,'')
+        .replace(/\s+(Miehet|Naiset|Pojat|Tytöt|Herrar|Damer|Men|Women|Boys|Girls)\s+\d.*$/i,'')
+        .replace(/\s+\d+(?:[.,]\d+)?\s*km\b.*$/i,'').trim();
+      if (!rest) return;
+      rows.push({ser:m[2].toUpperCase(), nro:Number(m[4]), rest});
+    });
+    return rows;
+  };
+  const parsePdfRows = (rows) => {
+    const map={}, series={}, order=[];
+    const toks=rows.map(r => r.rest.split(/\s+/));
+    // Seuran tunnistus, kun nimen ja seuran välissä on vain yksi välilyönti: seura = rivin loppu,
+    // joka toistuu usealla rivillä (nimeen jää vähintään kaksi sanaa). Muuten nimeksi kaksi ensimmäistä sanaa.
+    const cnt=new Map();
+    toks.forEach(t => { for (let k=1;k<=t.length-2;k++){ const s=t.slice(-k).join(' '); cnt.set(s,(cnt.get(s)||0)+1); } });
+    rows.forEach((r,idx) => {
+      let name;
+      const parts=r.rest.split(/\t|\s{2,}/).map(x=>x.trim()).filter(Boolean);
+      if (parts.length>=2) name=parts[0];
+      else {
+        const t=toks[idx];
+        if (t.length<=2) name=t.join(' ');
+        else {
+          let club=0;
+          for (let k=t.length-2;k>=1;k--) { const s=t.slice(-k).join(' '); if ((cnt.get(s)||0)>=2 && (k>1 || s.length>3)) { club=k; break; } }
+          // Esim. "Virtain Urheilijat": jos saman lopun muilla riveillä seura on lähes aina sanaa pidempi
+          // (Jurvan Urheilijat, Vetelin Urheilijat), myös tämän rivin seura on sanaa pidempi.
+          if (club && t.length-club>=3) {
+            const s=t.slice(-club).join(' '); let sib=0, rep=0;
+            toks.forEach((u,j) => { if (j===idx || u.length<club+3 || u.slice(-club).join(' ')!==s) return; sib++; if ((cnt.get(u.slice(-club-1).join(' '))||0)>=2) rep++; });
+            if (sib>=2 && rep/sib>=0.75) club++;
+          }
+          name = club ? t.slice(0,t.length-club).join(' ') : t.slice(0,2).join(' ');
+        }
+      }
+      if (!Number.isInteger(r.nro) || r.nro<=0 || !name) return;
+      map[r.nro]=name; series[r.nro]=r.ser; if (!order.includes(r.ser)) order.push(r.ser);
+    });
+    return {map, series: order.length>1 ? series : {}, order: order.length>1 ? order : []};
+  };
   const parseNamesFull = (txt) => {
     const lines=String(txt||'').replace(/\r/g,'').replace(/<[^>]*>/g,'').split('\n');
     if (!lines.some(l=>/^\s*\d+\s*=/.test(l)) && !lines.some(l=>/^\s*sarja\s*:/i.test(l))) {
+      if (!lines.some(l=>l.includes('\t'))) { const pr=pdfRowsOf(lines.join('\n')); if (pr.length) return parsePdfRows(pr); }
       const tl=lines.map(l=>l.trim()).filter(Boolean);
       if (isVerticalList(tl)) return parseVerticalList(tl);
     }
@@ -1120,7 +1172,7 @@
     if (baseChanged) { state.raceStopped=false; state.raceStopMs=null; document.body.classList.remove('race-stopped'); initLists(false); }
     else if (lapsChanged) { rebuildColsFromData(); state.history=[]; state.viewLapOverride=null; checkAllFinished(); showToast('Kierrosmäärä muutettu. Peruuta-historia tyhjennettiin.'); }
     else { rebuildColsFromData(); checkAllFinished(); }
-    saveSettings(); commit(); closeSheet();
+    saveSettings(); commit(); fillInputs(); updateSettingsControls(); showToast('Asetukset tallennettu.');   // asetussivu jää auki
     if (multiSeries()) { const info=seriesInfoFor(state.seriesOrder, state.seriesMap, state.bibStart, state.bibEnd); if (info.length>1) showToast(`Numeroväli sisältää ${info.length} sarjaa: ${info.map(x=>x.name).join(', ')}`, 3200); }
   });
 
