@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.21)</title>
+  <title>Kilpailuajastin (4.22)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -372,7 +372,7 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.21)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.22)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Asetukset on jaettu kahdelle välilehdelle: <b>Kilpailu</b> (lähtölista, numeroväli, lähtöväli, kierrokset, seurattavat ja vertailtavat) ja <b>Perusasetukset</b> (ulkoasu, tulosseurannan kierroksen vaihto, myöhästyneiden siirto, ennusteiden näyttö ja sijoituksen ennakointi). <b>Tallenna</b> tallentaa molempien välilehtien muutokset. Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
@@ -384,7 +384,7 @@
         <li>Määritä lisäksi <b>väliaikalähdön aikaväli</b> (s) ja <b>kierrosten määrä</b>. Numeroväliä ja lähtöväliä ei voi muuttaa kisan aikana. Kierrosmäärää voi muuttaa, mutta silloin Peruuta-historia tyhjenee.</li>
         <li><b>Seurattavat</b>: yksi tai useampi numero pilkuilla eroteltuna, esim. <code>3, 7, 12</code>. Jos lähtölista on syötetty, nimet täydentyvät automaattisesti, kun lisäät numeron. Käsin kirjoitettu nimi säilyy. Sama koskee vertailtavia.</li>
         <li>Kun seurattavia on useampi, jokaisella on yläreunassa oma kortti: sijoitus, kierros ja ero kärkeen. <b>Napauta korttia</b> valitaksesi, kenelle vertailuerot ja Sijoitus lasketaan. Kaikki seurattavat näkyvät vihreinä tuloslistassa, ja niiden numerot on korostettu ruudukossa.</li>
-        <li><b>Vertailtavat</b>: numerot, joihin aktiivisen seurattavan eroa verrataan. Vihreä miinusaika tarkoittaa, että seurattava on edellä, ja punainen plusaika, että hän on perässä. Edellisen kierroksen erot näkyvät himmeämpinä.</li>
+        <li><b>Vertailtavat</b>: numerot, joihin aktiivisen seurattavan eroa verrataan. Vihreä miinusaika tarkoittaa, että seurattava on edellä, ja punainen plusaika, että hän on perässä. Yläosan sijoitus ja vertailuerot koskevat tulosseurannassa valittua kierrosta. Kun vaihdat kierrosta (‹ › tai pyyhkäisy), myös yläosan tiedot vaihtuvat. Kierroksen numero näkyy tulosseurannan otsikossa.</li>
         <li>Kirjaa ohitus napauttamalla kilpailijan numeroa kierrossarakkeessa. Aika kirjataan kosketuksen alkuhetkellä, ja numero siirtyy seuraavaan sarakkeeseen. Kisan kello käynnistyy ensimmäisestä kirjauksesta.</li>
         <li><b>Puuttuvat numerot</b>: jos kilpailijaa ei ole näkynyt, mutta hänen jälkeensä lähteneitä saman sarjan kilpailijoita on jo ohittanut asetuksissa valittu määrä (oletus 4), numero himmenee ja siirtyy sarakkeen loppuun. Väliaikalähdössä numero siirtyy myös, kun valitun määrän lähtövälejä vastaava aika on kulunut siitä, kun kilpailijan olisi pitänyt ohittaa (vertailuna sarjan jo ohittaneiden tyypillinen kierrosaika). Näin myös sarjan viimeisten joukossa olevat poisjääneet siirtyvät loppuun. Jos kilpailija saapuu, hänet kirjataan normaalisti. Arvo 0 poistaa toiminnon käytöstä.</li>
         <li><b>Kierroksen piilotus</b>: paina kierrossarakkeen otsikkoa pitkään. Vahvistuksen jälkeen sarakkeen jäljellä olevat numerot piilotetaan, ja niiden katsotaan jääneen pois. Jos sarakkeeseen saapuu myöhemmin uusia kilpailijoita, ne näkyvät normaalisti. Piilotuksen voi perua Peruuta-painikkeella tai palauttaa asetuksista (<b>Palauta piilotetut</b>).</li>
@@ -572,7 +572,7 @@ state.viewSeries=name; if (isAutoLap()) state.viewLapOverride=null; syncFollowTo
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.21', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.22', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps,lateLimit:state.lateLimit, predictSec:state.predictSec, showProj:state.showProj!==false, resultsLapMode:state.resultsLapMode, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -766,9 +766,9 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
   const setLive = (el, kind, off, a, s) => { el.dataset.live=kind; el.dataset.off=String(off); el.dataset.a=String(a); el.dataset.s=String(s); paintLive(el, Date.now()); };
   let topSigShown='', resultsSigShown='';
   const computeTopSig = (now) => {
-    const fl=followLive(now); const cl = fl ? fl.lap : currentLap();
-    const parts=[fl ? `${fl.lap}:${fl.rank}:${fl.next===null}` : '-', cl];
-    if (hasFollow()) [cl, cl-1].forEach(lap => { if (lap<1) return; state.compareBibs.forEach(c => { if (!Number.isFinite(c) || c===state.followBib || !inView(c)) return; const d=lapDeltaLive(state.followBib,c,lap,now); parts.push(d===null?'n':(d.live?'l':'f')); }); });
+    const cl=getViewLap(); const fl0=followLive(now); const fl = (fl0 && fl0.lap===cl) ? fl0 : null;
+    const parts=[fl ? `${fl.lap}:${fl.rank}:${fl.next===null}` : '-', cl, followPasses()];
+    if (hasFollow()) [cl].forEach(lap => { if (lap<1) return; state.compareBibs.forEach(c => { if (!Number.isFinite(c) || c===state.followBib || !inView(c)) return; const d=lapDeltaLive(state.followBib,c,lap,now); parts.push(d===null?'n':(d.live?'l':'f')); }); });
     return parts.join('|');
   };
   // ===================== Piirto =====================
@@ -808,11 +808,12 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
   const renderTop = (skipCards=false) => {
     const now=Date.now();
     if (hasFollow()) { const nm=resolveDisplayName(state.followBib); els.followLabel.textContent = nm ? `#${state.followBib} ${nm}` : `#${state.followBib}`; } else els.followLabel.textContent='–';
-    const fl=followLive(now); const cl = fl ? fl.lap : currentLap();
+    // Yläosan sijoitus ja vertailuerot koskevat tulosseurannassa näkyvää kierrosta (kierrostieto näkyy tulosseurannan otsikossa)
+    const cl=getViewLap(); const fl0=followLive(now); const fl = (fl0 && fl0.lap===cl) ? fl0 : null;
     // Radalla: sijoitus näytetään ennustekentässä yhdessä jäljellä olevan ajan kanssa, joten erillinen Sijoitus-kenttä piilotetaan
     els.posLabel.style.display = fl ? 'none' : '';
-    if (!fl) { const {rank}=computePosition(cl); els.posLabel.textContent=`Sijoitus: ${rank}`; }
-    els.lapBadge.style.display = cl>=1 ? 'inline-block' : 'none'; if (cl>=1) els.lapBadge.textContent = fl ? `Kierros ${cl} · radalla` : `Kierros ${cl}`;
+    if (!fl) { const rank = (cl>=1 && followPasses()>=cl) ? computePosition(cl).rank : '–'; els.posLabel.textContent=`Sijoitus: ${rank}`; }
+    els.lapBadge.style.display='none';   // kierros näkyy tulosseurannan otsikossa
     Array.from(els.topChips.querySelectorAll('.chip')).forEach(ch => { if (ch.id!=='raceClockChip') ch.remove(); });
     if (fl) els.topChips.appendChild(makeProjChip(fl));
     if (cl>=1) addDeltaChips(cl, els.topChips, now);
@@ -821,9 +822,7 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
     const fv=(state.followBibs||[]).filter(inView);
     $('followTitle').textContent = fv.length>1 ? 'Seurattavat:' : 'Seurattava:';
     if (fv.length>1) els.followLabel.textContent=`${fv.length} kilpailijaa`;
-    const pl = cl>1 ? cl-1 : 0; els.prevChips.innerHTML='';
-    if (pl>=1) { els.prevLabel.textContent=`Edellinen: kierros ${pl}`; els.prevRow.style.display = addDeltaChips(pl, els.prevChips, now)>0 ? 'flex' : 'none'; }
-    else els.prevRow.style.display='none';
+    els.prevChips.innerHTML=''; els.prevRow.style.display='none';   // muiden kierrosten erot näkyvät vaihtamalla tulosseurannan kierrosta
     topSigShown=computeTopSig(now);
   };
   // Kortti jokaiselle seurattavalle, kun seurattavia on useampi
@@ -920,7 +919,7 @@ state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) 
   let lateSig='';
   const lateSignature = () => { const parts=[]; for (let i=0;i<colCount();i++) parts.push([...lateSetFor(i)].join('.')); return parts.join('|'); };
   setInterval(() => {
-    if (document.visibilityState==='visible' && isAutoLap() && state.viewLapOverride==null && state.raceStartMs!=null && getViewLap()!==shownResultsLap) renderResults();
+    if (document.visibilityState==='visible' && isAutoLap() && state.viewLapOverride==null && state.raceStartMs!=null && getViewLap()!==shownResultsLap) { renderResults(); renderTop(true); }
     if (state.raceStartMs==null || state.raceStopped || document.visibilityState!=='visible') return;
     if (document.querySelector('.bibbtn.pressed, .col h3.pressed')) return;   // ei piirretä kesken painalluksen
     const sig=lateSignature(); if (sig!==lateSig) renderColumns();
@@ -1563,7 +1562,7 @@ tr.f td{background:#2ed57333;font-weight:700}tr.c td{background:#ffdd5733}
     state.viewLapOverride=next;
     // automaattitilassa paluu automaattiseen kierrokseen jatkaa automaattista seurantaa
     if (isAutoLap() && next===autoLap()) state.viewLapOverride=null;
-    renderResults(); showToast(`Tulosseuranta: kierros ${next}`); saveRun();
+    renderResults(); renderTop(true); showToast(`Tulosseuranta: kierros ${next}`); saveRun();
   }
   $('lapPrevBtn').addEventListener('click', (e) => { e.stopPropagation(); stepViewLap(-1); });
   $('lapNextBtn').addEventListener('click', (e) => { e.stopPropagation(); stepViewLap(1); });
