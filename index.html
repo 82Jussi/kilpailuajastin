@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.22)</title>
+  <title>Kilpailuajastin (4.23)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -372,7 +372,7 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.22)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.23)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Asetukset on jaettu kahdelle välilehdelle: <b>Kilpailu</b> (lähtölista, numeroväli, lähtöväli, kierrokset, seurattavat ja vertailtavat) ja <b>Perusasetukset</b> (ulkoasu, tulosseurannan kierroksen vaihto, myöhästyneiden siirto, ennusteiden näyttö ja sijoituksen ennakointi). <b>Tallenna</b> tallentaa molempien välilehtien muutokset. Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
@@ -390,7 +390,7 @@
         <li><b>Kierroksen piilotus</b>: paina kierrossarakkeen otsikkoa pitkään. Vahvistuksen jälkeen sarakkeen jäljellä olevat numerot piilotetaan, ja niiden katsotaan jääneen pois. Jos sarakkeeseen saapuu myöhemmin uusia kilpailijoita, ne näkyvät normaalisti. Piilotuksen voi perua Peruuta-painikkeella tai palauttaa asetuksista (<b>Palauta piilotetut</b>).</li>
         <li>Peru viimeisin kirjaus painamalla <b>Peruuta</b>. Yksittäisen kilpailijan edellisen ohituksen voi perua <b>pitkällä painalluksella</b>, jolloin numero palaa edelliseen sarakkeeseen.</li>
         <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta otsikon <b>‹ ›</b>-painikkeilla tai pyyhkäisemällä listaa vasemmalle tai oikealle. Asetuksen <b>Tulosseurannan kierroksen vaihto</b> oletus on <b>Manuaalinen</b>: näkymä pysyy valitulla kierroksella (alussa kierros 1). <b>Automaattinen</b>: näkymä seuraa seurattavan kierrosta. Kun seurattava (tai muu sarjan viimeinen kilpailija) on ohittanut kierroksen viimeisenä, näkymä vaihtuu 30 sekunnin kuluttua seuraavalle kierrokselle, jos joku sarjan kilpailija on jo ohittanut sen. Muuten näkymä pysyy edellisellä kierroksella siihen asti, kun ensimmäinen kilpailija ohittaa seuraavan kierroksen. Piilotetut ja myöhästyneiksi siirretyt (poisjääneet) eivät estä vaihtoa. Jos kierrosta vaihtaa käsin automaattitilassa, automaattinen seuranta jatkuu seuraavasta kirjauksesta. Listan napautus vierittää seurattavan näkyviin.</li>
-        <li><b>Sijoituksen ennakointi</b>: kun kierroksen ensimmäinen kilpailija on ohittanut, radalla olevat kilpailijat tulevat tulosseurantaan himmeämpinä ennusteriveinä. Rivillä näkyy sijoitus, jonka kilpailija saisi, jos hän ohittaisi nyt, ja aika, joka hänellä on jäljellä tähän sijoitukseen. Ajan loputtua ennuste putoaa sijan alaspäin. Kun kaikki ohittaneet ovat ennustetta nopeampia, rivillä juoksee ero kärkeen. Kun numero napautetaan, rivi muuttuu tavalliseksi tulokseksi. Kilpailija tulee näkyviin, kun hänen aikansa on enintään <b>ennakointiajan</b> verran kärkeä parempi (oletus lähtöväli, 0 = pois). Myöhästyneiksi siirretyt ja piilotetut eivät näy ennusteina. Ennusterivit ovat raidallisia ja himmeitä, ja niiden sijoituksen edessä on ~. Perusasetuksen <b>Ennusteet tulosseurannassa</b> valinnalla <b>Vain seurattaville</b> listassa näytetään ennuste vain seurattaville. Seurattavan ennuste näkyy yläosassa aina yhdessä kentässä: ennustettu sijoitus ja jäljellä oleva aika (tai ero kärkeen), ja ero vertailtaviin juoksee reaaliajassa (kursiivilla), kun toinen on jo ohittanut ja toinen on radalla.</li>
+        <li><b>Sijoituksen ennakointi</b>: kun kierroksen ensimmäinen kilpailija on ohittanut, radalla olevat kilpailijat tulevat tulosseurantaan himmeämpinä ennusteriveinä. Rivillä näkyy sijoitus, jonka kilpailija saisi, jos hän ohittaisi nyt, ja aika, joka hänellä on jäljellä tähän sijoitukseen. Ajan loputtua ennuste putoaa sijan alaspäin. Kun kaikki ohittaneet ovat ennustetta nopeampia, rivillä juoksee ero kärkeen. Kun numero napautetaan, rivi muuttuu tavalliseksi tulokseksi. Kierrosta vielä ohittamattomat kilpailijat eivät näy listassa ennen kuin heistä tulee ennuste tai he ohittavat. Kilpailija tulee näkyviin, kun hänen aikansa on enintään <b>ennakointiajan</b> verran kärkeä parempi (oletus lähtöväli, 0 = pois). Myöhästyneiksi siirretyt ja piilotetut eivät näy ennusteina. Ennusterivit ovat raidallisia ja himmeitä, ja niiden sijoituksen edessä on ~. Perusasetuksen <b>Ennusteet tulosseurannassa</b> valinnalla <b>Vain seurattaville</b> listassa näytetään ennuste vain seurattaville. Seurattavan ennuste näkyy yläosassa aina yhdessä kentässä: ennustettu sijoitus ja jäljellä oleva aika (tai ero kärkeen), ja ero vertailtaviin juoksee reaaliajassa (kursiivilla), kun toinen on jo ohittanut ja toinen on radalla.</li>
         <li><b>Tiivis ruudukko</b>: jos numeroita on vähän ja ruudukossa jäisi tyhjää tilaa, ruudukko pienenee pystyasennossa sisällön kokoiseksi. Vapautuva tila annetaan yläosan tiedoille ja tulosluettelolle. Koko muuttuu vasta, kun ruudukkoa ei ole kosketettu muutamaan sekuntiin, jotta numerot eivät siirry kesken kirjausten. Kun numeroita on enemmän, käytetään tavallista asettelua.</li>
         <li>Kun kaikki ovat maalissa, numeroruudukko piiloutuu ja tulosseuranta laajenee.</li>
         <li><b>Lopeta kilpailu</b> pysäyttää ajan ja estää uudet kirjaukset. Valitse <b>Lopeta ja tallenna</b>, jos haluat tulokset tiedostona. Tulokset tallentuvat taulukkona (HTML), joka aukeaa selaimessa ja puhelimen Tiedostot-sovelluksessa. Taulukon voi myös tulostaa tai kopioida Exceliin. <b>Palauta kaikki oletukset</b> tyhjentää kisan ja asetukset.</li>
@@ -572,7 +572,7 @@ state.viewSeries=name; if (isAutoLap()) state.viewLapOverride=null; syncFollowTo
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.22', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.23', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps,lateLimit:state.lateLimit, predictSec:state.predictSec, showProj:state.showProj!==false, resultsLapMode:state.resultsLapMode, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -731,7 +731,7 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
       if (j<live.length && (i>=done.length || live[j].r < done[i].adj)) rows.push(live[j++]);
       else { rows.push({kind:'done', bib:done[i].bib, laps:done[i].laps, adj:done[i].adj, rank:i+1}); i++; }
     }
-    pend.forEach((x,k) => rows.push({kind:'pend', bib:x.bib, laps:x.laps, adj:x.adj, rank:done.length+k+1}));
+    // Kierrosta vielä ohittamattomia (ei ennustetta) ei näytetä tuloslistassa; ne tulevat listaan ennusteena tai ohitettuaan.
     return {rows, lead, sig: lap+'#'+rows.map(x=>x.kind[0]+x.bib+':'+x.rank+(x.kind==='live'&&x.next===null?'z':'')).join(',')};
   };
   // Seurattavan ennuste seuraavalle kierrokselle (kun hän on radalla ja ennakointi-ikkunassa)
