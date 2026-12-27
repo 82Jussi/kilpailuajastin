@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.23)</title>
+  <title>Kilpailuajastin (4.24)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -372,11 +372,11 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.23)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.24)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Asetukset on jaettu kahdelle välilehdelle: <b>Kilpailu</b> (lähtölista, numeroväli, lähtöväli, kierrokset, seurattavat ja vertailtavat) ja <b>Perusasetukset</b> (ulkoasu, tulosseurannan kierroksen vaihto, myöhästyneiden siirto, ennusteiden näyttö ja sijoituksen ennakointi). <b>Tallenna</b> tallentaa molempien välilehtien muutokset. Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
-        <li><b>Lähtölista ja nimet</b>: Liitä lähtölista nettisivulta tai Excelistä tai kirjoita rivit muodossa <code>117 Nimi</code> tai <code>117=Nimi</code>. Ohjelma poimii numerot ja nimet ja ohittaa lähtöaikasarakkeen. Myös tulostetusta (PDF) lähtöluettelosta kopioidut rivit kelpaavat (<code>12.25.30 N16 40468424 172 Nimi Seura</code>): sarja otetaan rivin sarjakoodista, ja lisenssinumero, seura ja sivuotsikot ohitetaan.</li>
+        <li><b>Lähtölista ja nimet</b>: Liitä lähtölista nettisivulta tai Excelistä tai kirjoita rivit muodossa <code>117 Nimi</code> tai <code>117=Nimi</code>. Ohjelma poimii numerot ja nimet ja ohittaa lähtöaikasarakkeen. Myös tulostetusta (PDF) lähtöluettelosta kopioidut rivit kelpaavat (<code>12.25.30 N16 40468424 172 Nimi Seura</code> tai <code>12.28.30 40406901 N18 177 Nimi Seura</code>): sarja otetaan rivin sarjakoodista, ja lisenssinumero, seura ja sivuotsikot ohitetaan.</li>
         <li><b>Useita sarjoja</b>: liitä kaikkien sarjojen lähtölistat samaan kenttään. Sarjan nimi omalla rivillään (esim. <code>M21</code> tai <code>Sarja: M21</code>) aloittaa uuden sarjan, ja taulukon <b>Sarja</b>-sarake tunnistetaan myös. Numeroväli voi kattaa useita sarjoja, ja siitä tulee ilmoitus asetuksissa. Kaikkien sarjojen numerot näkyvät ruudukossa.</li>
         <li><b>Kierrokset sarjoittain</b>: kun lähtölistalla on useita sarjoja, asetuksiin tulee jokaiselle sarjalle oma kierrosmäärä. Kilpailija on maalissa, kun hänen sarjansa kierrokset ovat täynnä.</li>
         <li>Sijoitukset, erot kärkeen, seurattavat ja vertailuerot lasketaan aina sarjan sisällä. Näytöllä on viimeksi napautetun numeron sarja. Vaihda sarjaa myös yläreunan <b>sarjapainikkeella</b> (Peruuta-painikkeen vieressä): jokainen napautus siirtää seuraavaan sarjaan.</li>
@@ -572,7 +572,7 @@ state.viewSeries=name; if (isAutoLap()) state.viewLapOverride=null; syncFollowTo
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.23', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.24', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps,lateLimit:state.lateLimit, predictSec:state.predictSec, showProj:state.showProj!==false, resultsLapMode:state.resultsLapMode, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -1247,8 +1247,9 @@ state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) 
   //   12.25.30  N16  40468424  172  Veera Salokangas  Vörå IF
   // Lähtöaika, sarjakoodi, (lisenssi), numero, nimi ja seura. Sarja otetaan rivin sarjakoodista.
   // Toimii myös, kun kopioitu teksti on yhdellä rivillä tai välilyönnit ovat yksinkertaisia.
-  const RE_PDF_ROW = /^(\d{1,2}[.:]\d{2}(?:[.:]\d{2})?)\s+([A-Za-zÅÄÖåäö]{1,4}\d{0,3}[A-Za-zÅÄÖåäö]{0,3})\s+(?:(\d{5,10})\s+)?(\d{1,5})\s+(\S.*)$/;
-  const RE_PDF_SPLIT = /\s+(?=\d{1,2}[.:]\d{2}(?:[.:]\d{2})?\s+[A-Za-zÅÄÖåäö]{1,4}\d{0,3}[A-Za-zÅÄÖåäö]{0,3}\s+(?:\d{5,10}\s+)?\d{1,5}\s+\p{L})/gu;
+  // Lisenssinumero voi olla sarjakoodin jälkeen (12.25.30 N16 40468424 172 …) tai ennen sitä (12.28.30 40406901 N18 177 …).
+  const RE_PDF_ROW = /^(\d{1,2}[.:]\d{2}(?:[.:]\d{2})?)\s+(?:\d{5,10}\s+)?([A-Za-zÅÄÖåäö]{1,4}\d{0,3}[A-Za-zÅÄÖåäö]{0,3})\s+(?:(\d{5,10})\s+)?(\d{1,5})\s+(\S.*)$/;
+  const RE_PDF_SPLIT = /\s+(?=\d{1,2}[.:]\d{2}(?:[.:]\d{2})?\s+(?:\d{5,10}\s+)?[A-Za-zÅÄÖåäö]{1,4}\d{0,3}[A-Za-zÅÄÖåäö]{0,3}\s+(?:\d{5,10}\s+)?\d{1,5}\s+\p{L})/gu;
   const pdfRowsOf = (text) => {
     const rows=[];
     String(text||'').replace(RE_PDF_SPLIT,'\n').split('\n').forEach(raw => {
@@ -1295,7 +1296,7 @@ state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) 
     return {map, series: order.length>1 ? series : {}, order: order.length>1 ? order : []};
   };
   const parseNamesFull = (txt) => {
-    const lines=String(txt||'').replace(/\r/g,'').replace(/<[^>]*>/g,'').split('\n');
+    const lines=String(txt||'').replace(/\r\n?/g,'\n').replace(/[\u2028\u2029]/g,'\n').replace(/[\u00A0\u2007\u202F\u2009\u200A]/g,' ').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/<[^>]*>/g,'').split('\n');   // puhelimen liitteiden erikoisvälilyönnit pois
     if (!lines.some(l=>/^\s*\d+\s*=/.test(l)) && !lines.some(l=>/^\s*sarja\s*:/i.test(l))) {
       if (!lines.some(l=>l.includes('\t'))) { const pr=pdfRowsOf(lines.join('\n')); if (pr.length) return parsePdfRows(pr); }
       const tl=lines.map(l=>l.trim()).filter(Boolean);
