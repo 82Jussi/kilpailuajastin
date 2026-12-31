@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#04070c" />
-  <title>Kilpailuajastin (4.25)</title>
+  <title>Kilpailuajastin (4.26)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -72,19 +72,25 @@
       padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 
     /* ===================== YLÄPALKKI ===================== */
-    .tracking{display:flex;flex-direction:column;gap:6px;min-height:0;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    .tracking{display:flex;flex-direction:column;gap:5px;min-height:0;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
       background:var(--panel);border-bottom:2px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 12px 8px}
-    .head{display:flex;gap:10px;align-items:center}
-    .title{flex:1;min-width:0;display:flex;flex-direction:column;color:var(--sub);font-size:13px;font-weight:600;line-height:1.25}
-    .title .follow{font-weight:800;color:var(--text);font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pos{background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:10px;padding:3px 10px;font-size:14px;font-weight:800;color:var(--text);white-space:nowrap}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip-bg);border:1px solid var(--chip-line);padding:4px 12px;border-radius:999px;
+      .head{display:flex;gap:8px;align-items:center}
+      .title{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;color:var(--sub);font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+      .title .follow{flex:1;min-width:0;font-weight:800;color:var(--text);font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      @media (max-width:420px){ #followTitle{display:none} }
+    .pos{background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:10px;padding:3px 8px;font-size:14px;font-weight:800;color:var(--text);white-space:nowrap}
+    .chips{display:flex;gap:5px 6px;flex-wrap:wrap;align-items:center}
+    .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;background:var(--chip-bg);border:1px solid var(--chip-line);padding:2px 10px;border-radius:999px;
       font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
-    .chip .label{color:var(--sub);font-size:13px;font-weight:600}
-    .chip .val{font-weight:800;font-size:18px;letter-spacing:.2px}
+    .chip .label{color:var(--sub);font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chip .val{flex:none;font-weight:800;font-size:17px;letter-spacing:.2px}
     .chip.good .val{color:var(--good)} .chip.bad .val{color:var(--bad)} .chip.neutral .val{color:var(--neutral)}
-    .chip.clock .val{font-size:26px;color:var(--text)}
+    .chip.clock .val{font-size:22px;color:var(--text)}
+      /* Yläosan kentät tiiviisti rinnakkain */
+            #topChips .chip,#topChips .pos{min-height:32px}
+      #topChips .pos{display:flex;align-items:center}
+      #topChips .chip .val{font-size:16px}
+      #topChips .chip.clock .val{font-size:20px}
     .lap-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:14px;font-weight:700;color:var(--badge-text);background:var(--badge-bg);border:1px solid var(--badge-line);white-space:nowrap}
     .prev-row{display:none;flex-wrap:wrap;gap:8px;align-items:center;opacity:.8}
     .prev-row .label{font-size:13px;color:var(--sub);font-weight:600}
@@ -97,9 +103,9 @@
     .fcard .fs b{color:var(--text);font-size:15px}
     .fcard.active{border-color:var(--fol-line);background:var(--fol-bg);box-shadow:inset 0 0 0 1px var(--fol-line)}
     .follow-hint{font-size:12px;color:var(--sub);margin:-2px 2px 0}
-    #undoBtn{flex:none;min-height:48px;padding:10px 16px;border-radius:999px;font-size:17px;font-weight:700;color:var(--btn-text);background:var(--btn-bg);border:2px solid var(--btn-line)}
+    #undoBtn{flex:none;min-height:42px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700;color:var(--btn-text);background:var(--btn-bg);border:2px solid var(--btn-line)}
     #undoBtn[disabled]{opacity:.4}
-    #seriesBtn{flex:none;min-height:48px;max-width:42vw;padding:10px 14px;border-radius:999px;font-size:17px;font-weight:800;color:var(--prim-text);background:var(--prim-bg);border:2px solid var(--prim-line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #seriesBtn{flex:none;min-height:42px;max-width:38vw;padding:6px 12px;border-radius:999px;font-size:16px;font-weight:800;color:var(--prim-text);background:var(--prim-bg);border:2px solid var(--prim-line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .warn{color:var(--text);font-weight:700}
     .slaps{margin-top:10px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel-2)}
     .slaps .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
@@ -138,7 +144,8 @@
     .liverow{display:none;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid var(--line);background:var(--chip-bg)}
     .liverow button{flex:none;min-width:40px;min-height:40px;padding:2px 10px;border-radius:10px;border:2px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-text);font-size:20px;font-weight:800;line-height:1}
     .liverow button[disabled]{opacity:.35}
-    .liverow .lr-main{flex:1;min-width:0}
+      .liverow.fol{background:var(--fol-bg);box-shadow:inset 5px 0 0 0 var(--fol-line)}
+      .liverow .lr-main{flex:1;min-width:0}
     .liverow .lr-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .liverow .lr-name small{color:var(--sub);font-weight:600;font-size:12px}
     .liverow .lr-vals{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -271,7 +278,7 @@
       <div class="follow-cards" id="followCards" style="display:none" role="group" aria-label="Seurattavat kilpailijat"></div>
       <div class="follow-hint" id="followHint" style="display:none">Napauta kilpailijaa: vertailuerot lasketaan hänelle.</div>
       <div class="chips" id="topChips">
-        <div class="chip clock" id="raceClockChip"><span class="label">Kisan aika</span><span class="val" id="raceClock">--:--.-</span></div>
+        <div class="chip clock" id="raceClockChip"><span class="label">Aika</span><span class="val" id="raceClock">--:--.-</span></div>
         <span class="lap-badge" id="lapBadge" style="display:none"></span>
         <span class="pos" id="posLabel">Sijoitus: –</span>
       </div>
@@ -349,7 +356,7 @@
         </div>
         <div class="mt"><label for="lateLimit">Siirrä numero sarakkeen loppuun, kun myöhemmin lähteneitä on ohittanut tai vastaava määrä lähtövälejä on kulunut (0 = pois)</label><input id="lateLimit" type="number" inputmode="numeric" min="0" max="999" /></div>
         <div class="mt"><label for="predictSec">Sijoituksen ennakointiaika (s)</label><input id="predictSec" type="number" inputmode="numeric" min="0" max="3600" />
-          <div class="hint">Seurattavan ennustettu sija ja juoksevat vertailuerot tulevat yläosaan, kun hänen aikansa on enintään tämän verran kärkeä parempi. Tyhjä = lähtöväli, 0 = ennusteet pois (myös tulosseurannan Radalla-rivi).</div></div>
+          <div class="hint">Juoksevat vertailuerot tulevat yläosaan, kun radalla olevan aika on enintään tämän verran vertailtavan aikaa parempi. Tyhjä = lähtöväli, 0 = juoksevat erot ja tulosseurannan Radalla-rivi pois.</div></div>
       </div>
 
 
@@ -376,7 +383,7 @@
 
   <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="card" tabindex="-1">
-      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.25)</h3>
+      <h3 id="helpTitle">Ohje (Kilpailuajastin 4.26)</h3>
       <ul>
         <li><b>Asetukset</b> avautuvat oikean alakulman ratas-painikkeesta (vaaka-asennossa vasemmassa alakulmassa). Asetukset on jaettu kahdelle välilehdelle: <b>Kilpailu</b> (lähtölista, numeroväli, lähtöväli, kierrokset, seurattavat ja vertailtavat) ja <b>Perusasetukset</b> (ulkoasu, tulosseurannan kierroksen vaihto, myöhästyneiden siirto ja sijoituksen ennakointi). <b>Tallenna</b> tallentaa molempien välilehtien muutokset. Muutokset tulevat voimaan, kun painat <b>Tallenna</b>. Asetussivu jää auki tallennuksen jälkeen; sulje se vetämällä yläreunan kahvasta alas. Paneelin saa suljettua myös vetämällä sitä alas yläreunan kahvasta.</li>
         <li><b>Ulkoasu</b>: <b>Auto</b> seuraa puhelimen teemaa, <b>Tumma</b> sopii pimeään ja <b>Aurinko</b> kirkkaaseen päivänvaloon.</li>
@@ -394,8 +401,8 @@
         <li><b>Kierroksen piilotus</b>: paina kierrossarakkeen otsikkoa pitkään. Vahvistuksen jälkeen sarakkeen jäljellä olevat numerot piilotetaan, ja niiden katsotaan jääneen pois. Jos sarakkeeseen saapuu myöhemmin uusia kilpailijoita, ne näkyvät normaalisti. Piilotuksen voi perua Peruuta-painikkeella tai palauttaa asetuksista (<b>Palauta piilotetut</b>).</li>
         <li>Peru viimeisin kirjaus painamalla <b>Peruuta</b>. Yksittäisen kilpailijan edellisen ohituksen voi perua <b>pitkällä painalluksella</b>, jolloin numero palaa edelliseen sarakkeeseen.</li>
         <li><b>Tulosseuranta</b> näyttää erot kärkeen. Jos kierroksia on useita, vaihda kierrosta otsikon <b>‹ ›</b>-painikkeilla tai pyyhkäisemällä listaa vasemmalle tai oikealle. Asetuksen <b>Tulosseurannan kierroksen vaihto</b> oletus on <b>Manuaalinen</b>: näkymä pysyy valitulla kierroksella (alussa kierros 1). <b>Automaattinen</b>: näkymä seuraa seurattavan kierrosta. Kun seurattava (tai muu sarjan viimeinen kilpailija) on ohittanut kierroksen viimeisenä, näkymä vaihtuu 30 sekunnin kuluttua seuraavalle kierrokselle, jos joku sarjan kilpailija on jo ohittanut sen. Muuten näkymä pysyy edellisellä kierroksella siihen asti, kun ensimmäinen kilpailija ohittaa seuraavan kierroksen. Piilotetut ja myöhästyneiksi siirretyt (poisjääneet) eivät estä vaihtoa. Jos kierrosta vaihtaa käsin automaattitilassa, automaattinen seuranta jatkuu seuraavasta kirjauksesta. Listan napautus vierittää seurattavan näkyviin.</li>
-        <li><b>Tuloslista ja Radalla-rivi</b>: tulosseurannan listassa näkyvät vain kilpailijat, joiden numero on kirjattu valitulla kierroksella. Kun kierroksen ensimmäinen kilpailija on ohittanut, listan yläpuolelle tulee <b>Radalla</b>-rivi. Valitse rivin <b>‹ ›</b>-painikkeilla, kenen radalla olevan kilpailijan tietoja haluat seurata. Järjestys alkaa siitä, joka on lähimpänä ohitusta. Rivillä näkyy <b>tavoite</b> eli sijoitus, jonka kilpailija saisi, jos hän ohittaisi nyt, ja aika, joka hänellä on jäljellä siihen. Lisäksi rivillä juoksee <b>ero kärkeen</b> (vihreä miinus = kärkeä nopeammassa tahdissa). Kun valittu kilpailija ohittaa, rivi siirtyy seuraavaan radalla olevaan. Myöhästyneiksi siirretyt ja piilotetut eivät ole mukana.</li>
-          <li><b>Seurattavan ennuste</b>: kun seurattava on radalla ja hänen aikansa on enintään <b>ennakointiajan</b> verran kärkeä parempi (oletus lähtöväli), yläosassa näkyy tavoiteltava sijoitus ja jäljellä oleva aika sekä juokseva ero kärkeen. Myös ero vertailtaviin juoksee reaaliajassa (kursiivilla), kun toinen on jo ohittanut ja toinen on radalla. Ennakointiaika 0 poistaa ennusteet ja Radalla-rivin.</li>
+        <li><b>Tuloslista ja Radalla-rivi</b>: tulosseurannan listassa näkyvät vain kilpailijat, joiden numero on kirjattu valitulla kierroksella. Kun kierroksen ensimmäinen kilpailija on ohittanut, listan yläpuolelle tulee <b>Radalla</b>-rivi. Valitse rivin <b>‹ ›</b>-painikkeilla, kenen radalla olevan kilpailijan tietoja haluat seurata. Järjestys alkaa siitä, joka on lähimpänä ohitusta. Rivillä näkyy <b>tavoite</b> eli sijoitus, jonka kilpailija saisi, jos hän ohittaisi nyt, ja aika, joka hänellä on jäljellä siihen. Lisäksi rivillä juoksee <b>ero kärkeen</b> (vihreä miinus = kärkeä nopeammassa tahdissa). Jos seurattava on radalla, rivi näyttää hänet automaattisesti (vihreä korostus). Kun nuolilla valittu kilpailija ohittaa, rivi palaa seurattavaan tai seuraavaan radalla olevaan. Myöhästyneiksi siirretyt ja piilotetut eivät ole mukana.</li>
+          <li><b>Yläosa</b>: seurattavan nimi, kisan aika, toteutunut sijoitus (kun seurattava on ohittanut näytettävän kierroksen) ja erot vertailtaviin. Ero vertailtavaan juoksee reaaliajassa (kursiivilla), kun toinen on jo ohittanut ja toinen on radalla ja enintään <b>ennakointiajan</b> verran edellä (oletus lähtöväli). Seurattavan tavoite ja ero kärkeen näkyvät tulosseurannan Radalla-rivillä.</li>
         <li><b>Tiivis ruudukko</b>: jos numeroita on vähän ja ruudukossa jäisi tyhjää tilaa, ruudukko pienenee pystyasennossa sisällön kokoiseksi. Vapautuva tila annetaan yläosan tiedoille ja tulosluettelolle. Koko muuttuu vasta, kun ruudukkoa ei ole kosketettu muutamaan sekuntiin, jotta numerot eivät siirry kesken kirjausten. Kun numeroita on enemmän, käytetään tavallista asettelua.</li>
         <li>Kun kaikki ovat maalissa, numeroruudukko piiloutuu ja tulosseuranta laajenee.</li>
         <li><b>Lopeta kilpailu</b> pysäyttää ajan ja estää uudet kirjaukset. Valitse <b>Lopeta ja tallenna</b>, jos haluat tulokset tiedostona. Tulokset tallentuvat taulukkona (HTML), joka aukeaa selaimessa ja puhelimen Tiedostot-sovelluksessa. Taulukon voi myös tulostaa tai kopioida Exceliin. <b>Palauta kaikki oletukset</b> tyhjentää kisan ja asetukset.</li>
@@ -577,7 +584,7 @@ state.viewSeries=name; if (isAutoLap()) state.viewLapOverride=null; syncFollowTo
   applyTheme(getThemeMode());
 
   // ===================== Tallennus =====================
-  const toPlain = () => ({ version:'4.25', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
+  const toPlain = () => ({ version:'4.26', savedAt:Date.now(), bibStart:state.bibStart, bibEnd:state.bibEnd, interval:state.interval, laps:state.laps, followBib:state.followBib, followBibs:state.followBibs, followNames:state.followNames,
     compareBibs:state.compareBibs, compareNames:state.compareNames, allNames:state.allNames, seriesMap:state.seriesMap, seriesOrder:state.seriesOrder, seriesLaps:state.seriesLaps,lateLimit:state.lateLimit, predictSec:state.predictSec, showProj:state.showProj!==false, resultsLapMode:state.resultsLapMode, hiddenBibs:state.hiddenBibs, viewSeries:state.viewSeries, seriesFollow:state.seriesFollow, raceStartMs:state.raceStartMs, finishedCount:state.finishedCount, cols:state.cols,
     history:state.history||[], viewLapOverride:state.viewLapOverride??null, raceStopped:!!state.raceStopped, raceStopMs:state.raceStopMs??null,
     data:Array.from(state.data.entries()).map(([bib,v])=>({bib, passes:v.passes, adj:v.adj})) });
@@ -735,7 +742,9 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
     return {list, lead};
   };
   let liveSel=null, liveSigShown='';
-  const liveRowSig = (now) => { const lap=getViewLap(); const {list}=liveCandidates(lap, now); const c=list.find(x=>x.bib===liveSel)||list[0]; return c ? `${lap}|${c.bib}|${c.rank}|${c.next===null}|${list.length}|${list.indexOf(c)}` : `${lap}|-`; };
+    // Valinta: käyttäjän nuolilla valitsema, muuten aktiivinen seurattava, muuten muu seurattava, muuten lähimpänä ohitusta oleva
+    const pickLive = (list) => list.find(x=>x.bib===liveSel) || list.find(x=>x.bib===state.followBib) || list.find(x=>isFollowed(x.bib)) || list[0];
+  const liveRowSig = (now) => { const lap=getViewLap(); const {list}=liveCandidates(lap, now); const c=list.length?pickLive(list):null; return c ? `${lap}|${c.bib}|${c.rank}|${c.next===null}|${list.length}|${list.indexOf(c)}` : `${lap}|-`; };
   // Seurattavan ennuste seuraavalle kierrokselle (kun hän on radalla ja ennakointi-ikkunassa)
   const followLive = (now) => {
     if (!hasFollow() || !projOn()) return null;
@@ -769,8 +778,8 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
   const setLive = (el, kind, off, a, s) => { el.dataset.live=kind; el.dataset.off=String(off); el.dataset.a=String(a); el.dataset.s=String(s); paintLive(el, Date.now()); };
   let topSigShown='', resultsSigShown='';
   const computeTopSig = (now) => {
-    const cl=getViewLap(); const fl0=followLive(now); const fl = (fl0 && fl0.lap===cl) ? fl0 : null;
-    const parts=[fl ? `${fl.lap}:${fl.rank}:${fl.next===null}` : '-', cl, followPasses()];
+    const cl=getViewLap();
+      const parts=[cl, followPasses()];
     if (hasFollow()) [cl].forEach(lap => { if (lap<1) return; state.compareBibs.forEach(c => { if (!Number.isFinite(c) || c===state.followBib || !inView(c)) return; const d=lapDeltaLive(state.followBib,c,lap,now); parts.push(d===null?'n':(d.live?'l':'f')); }); });
     return parts.join('|');
   };
@@ -783,7 +792,7 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
   };
   const makeDeltaChip = (c, lap, now=Date.now()) => {
     const d=lapDeltaLive(state.followBib,c,lap,now); const chip=document.createElement('div'); chip.className='chip';
-    const lab=document.createElement('span'); lab.className='label'; const nm=resolveDisplayName(c); lab.textContent = nm ? `#${c} ${nm}` : `#${c}`;
+    const lab=document.createElement('span'); lab.className='label'; const nm=resolveDisplayName(c); const sur=nm ? nm.trim().split(/\s+/).pop() : ''; lab.textContent = sur ? `#${c} ${sur}` : `#${c}`; if (nm) chip.title=`#${c} ${nm}`;
     const val=document.createElement('span'); val.className='val';
     chip.appendChild(lab); chip.appendChild(val);
     if (d===null) { chip.classList.add('neutral'); val.textContent='--:--.-'; }
@@ -820,14 +829,14 @@ state.lateLimit=Math.max(0,Math.floor(numOr(obj.lateLimit,D.lateLimit))); state.
     const now=Date.now();
     if (hasFollow()) { const nm=resolveDisplayName(state.followBib); els.followLabel.textContent = nm ? `#${state.followBib} ${nm}` : `#${state.followBib}`; } else els.followLabel.textContent='–';
     // Yläosan sijoitus ja vertailuerot koskevat tulosseurannassa näkyvää kierrosta (kierrostieto näkyy tulosseurannan otsikossa)
-    const cl=getViewLap(); const fl0=followLive(now); const fl = (fl0 && fl0.lap===cl) ? fl0 : null;
-    // Radalla: sijoitus näytetään ennustekentässä yhdessä jäljellä olevan ajan kanssa, joten erillinen Sijoitus-kenttä piilotetaan
-    els.posLabel.style.display = fl ? 'none' : '';
-    if (!fl) { const rank = (cl>=1 && followPasses()>=cl) ? computePosition(cl).rank : '–'; els.posLabel.textContent=`Sijoitus: ${rank}`; }
+      const cl=getViewLap();
+      // Yläosassa vain toteutunut sijoitus. Radalla olevan seurattavan tavoite ja ero kärkeen näkyvät tulosseurannan Radalla-rivillä.
+      const done = hasFollow() && cl>=1 && followPasses()>=cl;
+      els.posLabel.style.display = done ? '' : 'none';
+      if (done) els.posLabel.textContent=`Sijoitus: ${computePosition(cl).rank}`;
     els.lapBadge.style.display='none';   // kierros näkyy tulosseurannan otsikossa
     Array.from(els.topChips.querySelectorAll('.chip')).forEach(ch => { if (ch.id!=='raceClockChip') ch.remove(); });
-    if (fl) { els.topChips.appendChild(makeProjChip(fl)); if (fl.next!==null) els.topChips.appendChild(makeGapChip(fl)); }
-    if (cl>=1) addDeltaChips(cl, els.topChips, now);
+if (cl>=1) addDeltaChips(cl, els.topChips, now);
     if (!skipCards) renderFollowCards();
     renderSeriesBtn();
     const fv=(state.followBibs||[]).filter(inView);
@@ -901,10 +910,11 @@ state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) 
     const now=Date.now(), lap=getViewLap(), row=$('liveRow');
     const {list, lead}=liveCandidates(lap, now);
     if (!list.length) { row.style.display='none'; liveSigShown=liveRowSig(now); return; }
-    let c=list.find(x=>x.bib===liveSel); if (!c) { c=list[0]; liveSel=c.bib; }
+    if (liveSel!==null && !list.some(x=>x.bib===liveSel)) liveSel=null;   // valittu ohitti: palataan seurattavaan
+      const c=pickLive(list);
     const idx=list.indexOf(c);
-    row.style.display='flex';
-    $('livePrev').disabled = $('liveNext').disabled = list.length<2;
+    row.style.display='flex'; row.classList.toggle('fol', isFollowed(c.bib));
+$('livePrev').disabled = $('liveNext').disabled = list.length<2;
     const nm=resolveDisplayName(c.bib); const name=$('liveName'); name.textContent = nm ? `#${c.bib} ${nm} ` : `#${c.bib} `;
     const sm=document.createElement('small'); sm.textContent=`radalla ${idx+1}/${list.length}`; name.appendChild(sm);
     const vals=$('liveVals'); vals.innerHTML='';
@@ -917,7 +927,7 @@ state.followBib=bib; state.seriesFollow[state.viewSeries]=bib; if (isAutoLap()) 
   };
   const stepLive = (d) => {
     const {list}=liveCandidates(getViewLap(), Date.now()); if (list.length<2) return;
-    let i=list.findIndex(x=>x.bib===liveSel); if (i<0) i=0;
+    let i=list.indexOf(pickLive(list)); if (i<0) i=0;
     liveSel=list[(i+d+list.length)%list.length].bib; renderLiveRow();
   };
   $('livePrev').addEventListener('click', (e) => { e.stopPropagation(); stepLive(-1); });
