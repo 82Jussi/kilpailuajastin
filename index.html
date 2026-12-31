@@ -145,11 +145,13 @@
     .liverow button{flex:none;min-width:40px;min-height:40px;padding:2px 10px;border-radius:10px;border:2px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-text);font-size:20px;font-weight:800;line-height:1}
     .liverow button[disabled]{opacity:.35}
       .liverow.fol{background:var(--fol-bg);box-shadow:inset 5px 0 0 0 var(--fol-line)}
-      .liverow .lr-main{flex:1;min-width:0}
+      .liverow .lr-main{flex:1;min-width:0;overflow:hidden}
+      @media (max-width:360px){ .liverow{gap:5px;padding:5px 5px} .liverow button{min-width:32px;padding:2px 6px} .liverow .lr-left{display:none} }
     .liverow .lr-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .liverow .lr-name small{color:var(--sub);font-weight:600;font-size:12px}
     .liverow .lr-vals{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
-    .liverow .lr-vals b{color:var(--text);font-size:15px}
+    .liverow .lr-vals > span{white-space:nowrap}
+      .liverow .lr-vals b{color:var(--text);font-size:15px}
     .liverow .lr-vals b.good{color:var(--good)} .liverow .lr-vals b.bad{color:var(--bad)}
 
     /* ===================== NUMEROT ===================== */
@@ -920,7 +922,7 @@ $('livePrev').disabled = $('liveNext').disabled = list.length<2;
     const vals=$('liveVals'); vals.innerHTML='';
     const off=bibOffsetMs(c.bib);
     const t=document.createElement('span'); t.appendChild(document.createTextNode('Tavoite ')); const tr=document.createElement('b'); tr.textContent=`${c.rank}.`; t.appendChild(tr);
-    if (c.next!==null) { t.appendChild(document.createTextNode(' · ')); const tl=document.createElement('b'); t.appendChild(tl); setLive(tl,'left',off,c.next,-1); t.appendChild(document.createTextNode(' jäljellä')); }
+    if (c.next!==null) { t.appendChild(document.createTextNode(' · ')); const tl=document.createElement('b'); t.appendChild(tl); setLive(tl,'left',off,c.next,-1); const jl=document.createElement('span'); jl.className='lr-left'; jl.textContent=' jäljellä'; t.appendChild(jl); }
     const g=document.createElement('span'); g.appendChild(document.createTextNode('Ero kärkeen ')); const gv=document.createElement('b'); g.appendChild(gv); setLive(gv,'gap',off,lead,1);
     vals.appendChild(t); vals.appendChild(g);
     liveSigShown=liveRowSig(now);
